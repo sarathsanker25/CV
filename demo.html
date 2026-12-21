@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MarTech Lead Engine — Live Demo</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #f8fafc; color: #0f172a; display: flex; justify-content: center; padding: 40px 16px; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 28px; width: 100%; max-width: 420px; box-shadow: 0 4px 12px rgba(0,0,0,0.04); }
+    h2 { margin: 0 0 6px; font-size: 20px; }
+    p { margin: 0 0 20px; font-size: 13px; color: #475569; }
+    label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px; color: #334155; }
+    input, select { width: 100%; padding: 10px 12px; margin-bottom: 14px; border: 1px solid #cbd5e1; border-radius: 8px; box-sizing: border-box; font-size: 14px; }
+    button { width: 100%; padding: 12px; background: #0f172a; color: #fff; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 14px; }
+    button:hover { background: #1e293b; }
+    #status { margin-top: 14px; font-size: 13px; color: #059669; font-weight: 500; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Live Ad Lead Simulator</h2>
+    <p>Fires a mock Google Ads / Meta Ads webhook into Google Sheets &amp; triggers WhatsApp Cloud API.</p>
+    <form id="leadForm">
+      <label>Lead Source</label>
+      <select id="source">
+        <option value="Google Ads">Google Ads (Search)</option>
+        <option value="Meta Ads">Meta Ads (Lead Form)</option>
+      </select>
+      <label>Campaign Name</label>
+      <input id="campaign" type="text" value="Search_High_Intent_2026" required />
+      <label>Full Name</label>
+      <input id="name" type="text" placeholder="e.g., Recruiter Demo" required />
+      <label>WhatsApp Number (with country code, no +)</label>
+      <input id="phone" type="text" placeholder="e.g., 919876543210" required />
+      <button type="submit">Trigger Lead &amp; Send WhatsApp</button>
+      <div id="status"></div>
+    </form>
+  </div>
+
+  <script>
+    const WEBHOOK_URL = 'PASTE_YOUR_APPS_SCRIPT_EXEC_URL';
+
+    document.getElementById('leadForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const statusEl = document.getElementById('status');
+      statusEl.textContent = 'Sending payload...';
+
+      const source = document.getElementById('source').value;
+      const payload = {
+        event: 'new_lead',
+        source,
+        campaign: document.getElementById('campaign').value,
+        name: document.getElementById('name').value,
+        phone: document.getElementById('phone').value,
+        click_id: source === 'Google Ads'
+          ? 'gclid_' + Date.now()
+          : 'fbclid_' + Date.now()
+      };
+
+      try {
+        await fetch(WEBHOOK_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        statusEl.textContent = 'Lead sent! Check Google Sheets & WhatsApp.';
+      } catch (err) {
+        statusEl.style.color = '#dc2626';
+        statusEl.textContent = 'Error sending lead. Check Webhook URL.';
+      }
+    });
+  </script>
+</body>
+</html>
