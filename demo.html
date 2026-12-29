@@ -3,72 +3,792 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MarTech Lead Engine — Live Demo</title>
+  <title>Thejus Jewellery — Chakkarakkal, Kannur | BIS 916 Hallmarked</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    body { font-family: system-ui, sans-serif; background: #f8fafc; color: #0f172a; display: flex; justify-content: center; padding: 40px 16px; }
-    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 28px; width: 100%; max-width: 420px; box-shadow: 0 4px 12px rgba(0,0,0,0.04); }
-    h2 { margin: 0 0 6px; font-size: 20px; }
-    p { margin: 0 0 20px; font-size: 13px; color: #475569; }
-    label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px; color: #334155; }
-    input, select { width: 100%; padding: 10px 12px; margin-bottom: 14px; border: 1px solid #cbd5e1; border-radius: 8px; box-sizing: border-box; font-size: 14px; }
-    button { width: 100%; padding: 12px; background: #0f172a; color: #fff; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 14px; }
-    button:hover { background: #1e293b; }
-    #status { margin-top: 14px; font-size: 13px; color: #059669; font-weight: 500; text-align: center; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #faf8f5;
+      --surface: #ffffff;
+      --ink: #1c1917;
+      --muted: #57534e;
+      --gold: #9a6b25;
+      --gold-dark: #7d561c;
+      --gold-light: #fef3c7;
+      --border: #e7e2d9;
+      --wa: #16a34a;
+      --wa-dark: #15803d;
+      --success: #047857;
+      --error: #b91c1c;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, .brand-name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      letter-spacing: -0.01em;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    /* Container */
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Sticky Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 0;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+    .brand-name {
+      font-size: 23px;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1.05;
+    }
+    .brand-sub {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .rating-pill {
+      font-size: 11.5px;
+      font-weight: 600;
+      background: var(--gold-light);
+      color: #92400e;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .btn-wa-header {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--wa);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 8px;
+      transition: background 0.15s ease;
+    }
+    .btn-wa-header:hover { background: var(--wa-dark); }
+
+    @media (max-width: 820px) {
+      .nav-links { display: none; }
+      .rating-pill { display: none; }
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 40px 0 56px;
+      background: radial-gradient(circle at top right, #f5efe3 0%, var(--bg) 55%);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 36px;
+      align-items: center;
+    }
+    @media (max-width: 860px) {
+      .hero { padding: 24px 0 40px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 28px; }
+    }
+    .hero-img-box {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 32px rgba(28, 25, 23, 0.08);
+      margin-bottom: 22px;
+      aspect-ratio: 16 / 9;
+      background: #2b1a16;
+    }
+    .hero-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: #fff;
+      background: var(--gold);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      font-size: clamp(32px, 4.4vw, 48px);
+      line-height: 1.1;
+      margin-bottom: 12px;
+      color: var(--ink);
+    }
+    .hero h1 span { color: var(--gold); }
+    .hero-desc {
+      font-size: 15px;
+      color: var(--muted);
+      max-width: 540px;
+      margin-bottom: 20px;
+    }
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px 18px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+    @media (max-width: 480px) {
+      .trust-grid { grid-template-columns: 1fr; }
+    }
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .trust-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+
+    /* Lead Form Card (Used on Top & Bottom) */
+    .form-card {
+      background: var(--surface);
+      border: 1.5px solid #d6b87f;
+      border-radius: 16px;
+      padding: 28px 26px;
+      box-shadow: 0 12px 36px rgba(154, 107, 37, 0.1);
+    }
+    .form-card h2 {
+      font-size: 28px;
+      line-height: 1.15;
+      text-align: center;
+      margin-bottom: 4px;
+    }
+    .form-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #44403c;
+      margin-bottom: 5px;
+    }
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      margin-bottom: 13px;
+      border: 1px solid #d6d3d1;
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+      color: var(--ink);
+      background: #fff;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(154, 107, 37, 0.12);
+    }
+    .phone-row {
+      display: flex;
+      margin-bottom: 13px;
+    }
+    .phone-prefix {
+      display: flex;
+      align-items: center;
+      padding: 0 11px;
+      background: #f5f5f4;
+      border: 1px solid #d6d3d1;
+      border-right: none;
+      border-radius: 8px 0 0 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #44403c;
+      white-space: nowrap;
+    }
+    .phone-row input {
+      margin-bottom: 0;
+      border-radius: 0 8px 8px 0;
+    }
+    .btn-submit {
+      width: 100%;
+      padding: 12.5px;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #b88b3b 0%, #8a5f1f 100%);
+      color: #fff;
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+    .btn-submit:hover { opacity: 0.94; }
+    .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+    .form-status {
+      margin-top: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-align: center;
+      min-height: 18px;
+    }
+    .form-note {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 11.5px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* Section Defaults */
+    .section {
+      padding: 60px 0;
+      border-top: 1px solid var(--border);
+    }
+    .section-white { background: var(--surface); }
+    .section-head {
+      text-align: center;
+      max-width: 620px;
+      margin: 0 auto 36px;
+    }
+    .section-head h2 {
+      font-size: clamp(28px, 3.5vw, 36px);
+      margin-bottom: 8px;
+    }
+    .section-head p {
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+
+    /* About Stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    @media (max-width: 640px) {
+      .stats-grid { grid-template-columns: 1fr; }
+    }
+    .stat-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+    }
+    .stat-box strong {
+      display: block;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 32px;
+      color: var(--gold);
+      line-height: 1.1;
+      margin-bottom: 4px;
+    }
+    .stat-box span {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Product Segments */
+    .seg-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    @media (max-width: 860px) {
+      .seg-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 520px) {
+      .seg-grid { grid-template-columns: 1fr; }
+    }
+    .seg-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 20px;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .seg-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+      box-shadow: 0 8px 24px rgba(28, 25, 23, 0.06);
+    }
+    .seg-card h3 {
+      font-size: 22px;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+    .seg-card p {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .seg-cta {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--gold);
+    }
+
+    /* Location + Bottom Form */
+    .loc-grid {
+      display: grid;
+      grid-template-columns: 1fr 0.95fr;
+      gap: 32px;
+      align-items: start;
+    }
+    @media (max-width: 860px) {
+      .loc-grid { grid-template-columns: 1fr; }
+    }
+    .map-box {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+      height: 280px;
+      background: #e7e5e4;
+    }
+    .map-box iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .info-list {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      display: grid;
+      gap: 10px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .info-list strong { color: var(--ink); }
+
+    /* Footer */
+    footer {
+      background: #1c1917;
+      color: #d6d3d1;
+      padding: 36px 0 28px;
+      font-size: 13px;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .footer-brand {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 22px;
+      color: #f3d08b;
+      font-weight: 700;
+    }
+    .footer-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .footer-links a:hover { color: #fff; }
+    .footer-bottom {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid #35302d;
+      font-size: 11.5px;
+      color: #a8a29e;
+      text-align: center;
+    }
+
+    /* Floating WhatsApp Widget */
+    .wa-float {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 60;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--wa);
+      color: #fff;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 12px 18px;
+      border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(22, 163, 74, 0.38);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .wa-float:hover {
+      background: var(--wa-dark);
+      transform: translateY(-2px);
+    }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h2>Live Ad Lead Simulator</h2>
-    <p>Fires a mock Google Ads / Meta Ads webhook into Google Sheets &amp; triggers WhatsApp Cloud API.</p>
-    <form id="leadForm">
-      <label>Lead Source</label>
-      <select id="source">
-        <option value="Google Ads">Google Ads (Search)</option>
-        <option value="Meta Ads">Meta Ads (Lead Form)</option>
-      </select>
-      <label>Campaign Name</label>
-      <input id="campaign" type="text" value="Search_High_Intent_2026" required />
-      <label>Full Name</label>
-      <input id="name" type="text" placeholder="e.g., Recruiter Demo" required />
-      <label>WhatsApp Number (with country code, no +)</label>
-      <input id="phone" type="text" placeholder="e.g., 919876543210" required />
-      <button type="submit">Trigger Lead &amp; Send WhatsApp</button>
-      <div id="status"></div>
-    </form>
-  </div>
+
+  <!-- Sticky Header -->
+  <header>
+    <div class="wrap nav">
+      <a href="#top" class="brand">
+        <span class="brand-name">THEJUS JEWELLERY</span>
+        <span class="brand-sub">Chakkarakkal, Kannur · BIS 916 Hallmarked</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#collections">Collections</a>
+        <a href="#about">About Us</a>
+        <a href="#location">Our Showroom</a>
+      </nav>
+
+      <div class="nav-actions">
+        <span class="rating-pill">4.9 ★ (16 Google Reviews)</span>
+        <a class="btn-wa-header" href="https://wa.me/919447263707?text=Hi%20Thejus%20Jewellery%2C%20I%20would%20like%20to%20enquire%20about%20your%20collections." target="_blank" rel="noopener">
+          WhatsApp: 94472 63707
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 1. HERO SECTION (Left: Image + Copy | Right: TOP Lead Form) -->
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="hero-img-box">
+          <img
+            src="https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?auto=format&fit=crop&w=1200&q=85"
+            alt="Handcrafted gold bridal necklace display at Thejus Jewellery"
+          />
+        </div>
+        <span class="eyebrow">Trusted Showroom · Chakkarakkal, Kannur</span>
+        <h1>Timeless <span>Bridal & Contemporary</span> Gold Jewellery</h1>
+        <p class="hero-desc">
+          Discover BIS 916 Hallmarked gold ornaments, antique temple collections, and 925 sterling silver pieces crafted with heritage and transparent pricing.
+        </p>
+        <div class="trust-grid">
+          <div class="trust-item"><span class="trust-dot"></span>BIS 916 Hallmarked Gold</div>
+          <div class="trust-item"><span class="trust-dot"></span>925 Sterling Silver</div>
+          <div class="trust-item"><span class="trust-dot"></span>Hygienic Nose Piercing</div>
+          <div class="trust-item"><span class="trust-dot"></span>Custom Jewellery Repairs</div>
+        </div>
+      </div>
+
+      <!-- TOP LEAD FORM -->
+      <div class="form-card" id="top-enquiry">
+        <h2>Schedule Visit & Enquire</h2>
+        <p class="form-sub">Get priority appointment & instant WhatsApp confirmation</p>
+
+        <form class="lead-form" data-form-id="hero">
+          <label for="name-top">Full Name</label>
+          <input id="name-top" name="name" type="text" placeholder="e.g., Sarath S" required />
+
+          <label for="phone-top">WhatsApp Number</label>
+          <div class="phone-row">
+            <span class="phone-prefix">🇮🇳 +91</span>
+            <input id="phone-top" name="phone" type="tel" placeholder="e.g., 9447263707" pattern="[0-9]{10,12}" required />
+          </div>
+
+          <label for="segment-top">Interested Jewellery Segment</label>
+          <select id="segment-top" name="segment">
+            <option value="Bridal_Gold_Search_2026">Bridal & Wedding Gold (BIS 916)</option>
+            <option value="Antique_Temple_Gold_2026">Antique & Temple Gold</option>
+            <option value="Lightweight_Daily_Gold_2026">Lightweight & Daily Wear Gold</option>
+            <option value="Silver_925_LeadForm_2026">925 Sterling Silver</option>
+            <option value="Jewellery_Repairs_2026">Jewellery Repairs & Restoration</option>
+            <option value="Nose_Piercing_Local_2026">Hygienic Nose Piercing</option>
+          </select>
+
+          <button type="submit" class="btn-submit">Enquire on WhatsApp & Book Visit</button>
+          <div class="form-status"></div>
+        </form>
+
+        <div class="form-note">Direct Showroom Helpline: <strong>94472 63707</strong> · 090611 23138</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. ABOUT SECTION -->
+  <section class="section section-white" id="about">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Crafted with Trust & Purity</h2>
+        <p>
+          Located on Muzhappala Road in Chakkarakkal, Thejus Jewellery is known across Kannur for honest gold purity, curated lightweight and bridal designs, and personal in-store care.
+        </p>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <strong>4.9 ★</strong>
+          <span>Rated across 16 Google Reviews</span>
+        </div>
+        <div class="stat-box">
+          <strong>916 BIS</strong>
+          <span>Hallmarked Gold Guarantee</span>
+        </div>
+        <div class="stat-box">
+          <strong>6+</strong>
+          <span>Core Jewellery & Care Services</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. PRODUCT SEGMENTS (Click any card to jump to Bottom Form & pre-select) -->
+  <section class="section" id="collections">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Our Collections & Services</h2>
+        <p>Select any category below to request pricing, designs, or a showroom appointment.</p>
+      </div>
+
+      <div class="seg-grid">
+        <div class="seg-card" data-select-segment="Bridal_Gold_Search_2026">
+          <h3>Bridal & Wedding Gold</h3>
+          <p>Statement necklaces, bangles, and curated wedding sets in BIS 916 gold.</p>
+          <span class="seg-cta">Enquire for Bridal Gold →</span>
+        </div>
+
+        <div class="seg-card" data-select-segment="Antique_Temple_Gold_2026">
+          <h3>Antique & Temple Gold</h3>
+          <p>Heritage South Indian motifs finished with fine traditional craftsmanship.</p>
+          <span class="seg-cta">Enquire for Antique Designs →</span>
+        </div>
+
+        <div class="seg-card" data-select-segment="Lightweight_Daily_Gold_2026">
+          <h3>Lightweight Daily Wear</h3>
+          <p>Everyday chains, rings, earrings, and bracelets designed for comfort.</p>
+          <span class="seg-cta">Enquire for Daily Wear →</span>
+        </div>
+
+        <div class="seg-card" data-select-segment="Silver_925_LeadForm_2026">
+          <h3>925 Sterling Silver</h3>
+          <p>Pure sterling silver ornaments, anklets, and thoughtful gift pieces.</p>
+          <span class="seg-cta">Enquire for Silver Pieces →</span>
+        </div>
+
+        <div class="seg-card" data-select-segment="Jewellery_Repairs_2026">
+          <h3>Repairs & Polishing</h3>
+          <p>In-store sizing, soldering, stone fixing, and restoration services.</p>
+          <span class="seg-cta">Book Repair Support →</span>
+        </div>
+
+        <div class="seg-card" data-select-segment="Nose_Piercing_Local_2026">
+          <h3>Hygienic Nose Piercing</h3>
+          <p>Safe, clean in-showroom nose piercing with gold and silver studs.</p>
+          <span class="seg-cta">Book Piercing Slot →</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. LOCATION + BOTTOM LEAD FORM -->
+  <section class="section section-white" id="location">
+    <div class="wrap loc-grid">
+      <div>
+        <h2 style="font-size: 34px; margin-bottom: 8px;">Visit Our Showroom</h2>
+        <p style="font-size: 14.5px; color: var(--muted); margin-bottom: 18px;">
+          Walk in to explore our latest collections in person on Muzhappala Road, Chakkarakkal.
+        </p>
+
+        <div class="map-box">
+          <iframe
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps?q=Thejus+Jewellery+Muzhappala+Rd+Chakkarakkal+Kerala+670613&output=embed">
+          </iframe>
+        </div>
+
+        <div class="info-list">
+          <div><strong>Address:</strong> Muzhappala Rd, Chakkarakkal, Kerala 670613</div>
+          <div><strong>Hours:</strong> Mon–Sat: 9:30 AM – 7:30 PM · Sun: 9:30 AM – 2:00 PM</div>
+          <div><strong>Phone:</strong> 090611 23138 · WhatsApp: 94472 63707</div>
+        </div>
+      </div>
+
+      <!-- BOTTOM LEAD FORM -->
+      <div class="form-card" id="bottom-enquiry">
+        <h2>Request a Callback</h2>
+        <p class="form-sub">Tell us what you're looking for and we'll reach out on WhatsApp</p>
+
+        <form class="lead-form" data-form-id="bottom">
+          <label for="name-bottom">Full Name</label>
+          <input id="name-bottom" name="name" type="text" placeholder="e.g., Recruiter Demo" required />
+
+          <label for="phone-bottom">WhatsApp Number</label>
+          <div class="phone-row">
+            <span class="phone-prefix">🇮🇳 +91</span>
+            <input id="phone-bottom" name="phone" type="tel" placeholder="e.g., 9447263707" pattern="[0-9]{10,12}" required />
+          </div>
+
+          <label for="segment-bottom">Interested Jewellery Segment</label>
+          <select id="segment-bottom" name="segment">
+            <option value="Bridal_Gold_Search_2026">Bridal & Wedding Gold (BIS 916)</option>
+            <option value="Antique_Temple_Gold_2026">Antique & Temple Gold</option>
+            <option value="Lightweight_Daily_Gold_2026">Lightweight & Daily Wear Gold</option>
+            <option value="Silver_925_LeadForm_2026">925 Sterling Silver</option>
+            <option value="Jewellery_Repairs_2026">Jewellery Repairs & Restoration</option>
+            <option value="Nose_Piercing_Local_2026">Hygienic Nose Piercing</option>
+          </select>
+
+          <button type="submit" class="btn-submit">Send Enquiry via WhatsApp</button>
+          <div class="form-status"></div>
+        </form>
+
+        <div class="form-note">Instant automated follow-up via WhatsApp Cloud API.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. FOOTER -->
+  <footer>
+    <div class="wrap">
+      <div class="footer-inner">
+        <div>
+          <div class="footer-brand">THEJUS JEWELLERY</div>
+          <div style="font-size: 12px; color: #a8a29e;">Muzhappala Rd, Chakkarakkal, Kannur, Kerala 670613</div>
+        </div>
+        <div class="footer-links">
+          <a href="#top">Home</a>
+          <a href="#about">About</a>
+          <a href="#collections">Collections</a>
+          <a href="#location">Location</a>
+          <a href="https://wa.me/919447263707" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © 2026 Thejus Jewellery · Portfolio MarTech Sandbox Demo (Google Sheets + Apps Script + Meta WhatsApp Cloud API).
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Widget -->
+  <a
+    class="wa-float"
+    href="https://wa.me/919447263707?text=Hi%20Thejus%20Jewellery%2C%20I%20would%20like%20to%20enquire%20about%20gold%20or%20silver%20collections."
+    target="_blank"
+    rel="noopener"
+    aria-label="Chat on WhatsApp"
+  >
+    Chat on WhatsApp
+  </a>
 
   <script>
+    // Replace with your deployed Google Apps Script Web App /exec URL
     const WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbwwZiEvQlTnY5Ctwf-quL35BnFhLdQWhEViL6jUx9OSthFSnbVTgasGOL5hkAwtUGf25A/exec';
 
-    document.getElementById('leadForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const statusEl = document.getElementById('status');
-      statusEl.textContent = 'Sending payload...';
+    // Product Segment cards jump to bottom form and pre-select the segment
+    document.querySelectorAll('.seg-card').forEach((card) => {
+      card.addEventListener('click', () => {
+        const segment = card.getAttribute('data-select-segment');
+        const bottomSelect = document.getElementById('segment-bottom');
+        if (bottomSelect) bottomSelect.value = segment;
+        document.getElementById('bottom-enquiry').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        setTimeout(() => document.getElementById('name-bottom').focus(), 450);
+      });
+    });
 
-      const source = document.getElementById('source').value;
-      const payload = {
-        event: 'new_lead',
-        source,
-        campaign: document.getElementById('campaign').value,
-        name: document.getElementById('name').value,
-        phone: document.getElementById('phone').value,
-        click_id: source === 'Google Ads'
-          ? 'gclid_' + Date.now()
-          : 'fbclid_' + Date.now()
-      };
+    // Unified submit handler for both Top and Bottom forms
+    document.querySelectorAll('.lead-form').forEach((form) => {
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const statusEl = form.querySelector('.form-status');
+        const btnEl = form.querySelector('.btn-submit');
 
-      try {
-        await fetch(WEBHOOK_URL, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-        statusEl.textContent = 'Lead sent! Check Google Sheets & WhatsApp.';
-      } catch (err) {
-        statusEl.style.color = '#dc2626';
-        statusEl.textContent = 'Error sending lead. Check Webhook URL.';
-      }
+        if (WEBHOOK_URL.includes('PASTE_YOUR')) {
+          statusEl.style.color = '#b91c1c';
+          statusEl.textContent = 'Paste your Apps Script /exec URL in demo.html first.';
+          return;
+        }
+
+        const rawPhone = form.querySelector('input[name="phone"]').value.replace(/\D/g, '');
+        const fullPhone = rawPhone.length === 10 ? '91' + rawPhone : rawPhone;
+        const campaign = form.querySelector('select[name="segment"]').value;
+        const source = form.dataset.formId === 'hero' ? 'Google Ads' : 'Meta Ads';
+
+        const payload = {
+          event: 'new_lead',
+          source,
+          campaign,
+          name: form.querySelector('input[name="name"]').value.trim(),
+          phone: fullPhone,
+          click_id: (source === 'Google Ads' ? 'gclid_' : 'fbclid_') + Date.now()
+        };
+
+        btnEl.disabled = true;
+        statusEl.style.color = '#57534e';
+        statusEl.textContent = 'Submitting enquiry...';
+
+        try {
+          await fetch(WEBHOOK_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain' },
+            body: JSON.stringify(payload)
+          });
+          statusEl.style.color = '#047857';
+          statusEl.textContent = 'Enquiry received! Please check WhatsApp shortly.';
+          form.reset();
+        } catch (err) {
+          statusEl.style.color = '#b91c1c';
+          statusEl.textContent = 'Network error. Please try again.';
+        } finally {
+          btnEl.disabled = false;
+        }
+      });
     });
   </script>
 </body>
